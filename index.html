@@ -1,0 +1,125 @@
+---
+layout: default
+include_filter: true
+schema: true
+description: Jack (jackuar78) designs, prints, wires, and codes things that move. 3D-printed props, servo mechanisms, Arduino, and Raspberry Pi.
+---
+<section class="hero wrap">
+  <div class="hero-copy">
+    <p class="eyebrow">Maker portfolio</p>
+    <h1>jackuar78</h1>
+    <p class="tagline">I design, print, wire and code things that <span class="accent">move</span>.</p>
+    <p class="support">Full-size printed masks, a servo-driven faceplate, a wall display, and an Arduino arm that farms in-game loot.</p>
+    <ul class="skill-row" aria-label="Skills">
+      <li>CAD</li>
+      <li>3D printing</li>
+      <li>Arduino C++</li>
+      <li>Python</li>
+      <li>Electronics</li>
+      <li>Raspberry Pi</li>
+    </ul>
+    <div class="actions">
+      <a class="button" href="#projects">See the work</a>
+      <a class="button secondary" href="{{ '/about/' | relative_url }}">About</a>
+    </div>
+  </div>
+  <figure class="hero-figure">
+    <div class="frame">
+      <img
+        src="{{ '/assets/images/hero-placeholder.svg' | relative_url }}"
+        alt="Placeholder for a photo of a build. Not a portrait."
+        width="1200"
+        height="750">
+      <span class="ticks" aria-hidden="true"></span>
+    </div>
+    <figcaption>Placeholder for a photo of a build. Not a portrait.</figcaption>
+  </figure>
+</section>
+
+<section class="wrap projects-section" id="projects" aria-labelledby="projects-heading">
+  <h2 id="projects-heading">Projects</h2>
+  <p class="section-note">Draft pages are marked in progress. The builds are real.</p>
+
+  {% assign total = site.projects | size %}
+  {% assign canon = "|" %}
+  {% for known in site.project_tags %}
+    {% assign known_l = known | downcase %}
+    {% assign canon = canon | append: known_l | append: "|" %}
+  {% endfor %}
+  {% assign extra_raw = "" %}
+  {% for project in site.projects %}
+    {% for tag in project.tags %}
+      {% assign tag_l = tag | downcase %}
+      {% assign needle = "|" | append: tag_l | append: "|" %}
+      {% unless canon contains needle %}
+        {% assign extra_raw = extra_raw | append: tag | append: "%%" %}
+      {% endunless %}
+    {% endfor %}
+  {% endfor %}
+  {% assign extra_tags = extra_raw | split: "%%" | uniq | sort %}
+
+  <div class="tag-bar" role="group" aria-label="Filter projects by tag" data-tag-bar>
+    <button type="button" class="tag-button" data-filter="all" aria-pressed="true">
+      All <span class="tag-count">{{ total }}</span>
+    </button>
+    {% for tag in site.project_tags %}
+      {% include tag-button.html tag=tag %}
+    {% endfor %}
+    {% for tag in extra_tags %}
+      {% if tag != "" %}
+        {% include tag-button.html tag=tag %}
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <p id="filter-status" class="filter-status" aria-live="polite">Showing all {{ total }} project{% unless total == 1 %}s{% endunless %}.</p>
+  <noscript>
+    <p class="noscript-note">Tag filters need JavaScript. Every project is listed below.</p>
+  </noscript>
+  <p id="filter-empty" class="filter-empty" hidden>No projects with this tag yet.</p>
+
+  {% assign projects = site.projects | sort: "date" | reverse %}
+  <div class="grid" id="project-grid">
+    {% for project in projects %}
+      {% assign card_id = project.path | replace: "_projects/", "" | replace: ".md", "" %}
+      {% assign tag_data = project.tags | join: "|" %}
+      <a class="card" href="{{ project.url | relative_url }}" data-tags="{{ tag_data | escape }}" aria-labelledby="card-{{ card_id }}">
+        <span class="frame">
+          {% if project.placeholder %}
+            <span class="badge">In progress</span>
+          {% endif %}
+          {% if project.cover %}
+            <img
+              src="{{ project.cover | relative_url }}"
+              alt="{{ project.cover_alt | default: project.title | escape }}"
+              width="1200"
+              height="750"
+              loading="lazy">
+          {% else %}
+            <span class="cover-fallback">Add a cover image</span>
+          {% endif %}
+          <span class="ticks" aria-hidden="true"></span>
+        </span>
+        <span class="card-body">
+          <span class="card-meta">
+            <span>Fig {% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+            {% if project.date_is_placeholder %}
+              <span>Date TBD</span>
+            {% elsif project.date %}
+              <time datetime="{{ project.date | date_to_xmlschema }}">{{ project.date | date: "%b %d, %Y" }}</time>
+            {% endif %}
+          </span>
+          <h2 id="card-{{ card_id }}">{{ project.title | default: "Untitled project" | escape }}</h2>
+          <p>{{ project.summary | default: "No summary yet." | escape }}</p>
+          {% if project.tags %}
+            <span class="card-tags">
+              {% for tag in project.tags %}
+                <span>{{ tag | escape }}</span>
+              {% endfor %}
+            </span>
+          {% endif %}
+        </span>
+      </a>
+    {% endfor %}
+  </div>
+</section>

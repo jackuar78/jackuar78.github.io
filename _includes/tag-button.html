@@ -1,0 +1,15 @@
+{% assign button_tag = include.tag %}
+{% assign button_count = 0 %}
+{% for project in site.projects %}
+  {% for project_tag in project.tags %}
+    {% assign left = project_tag | downcase %}
+    {% assign right = button_tag | downcase %}
+    {% if left == right %}
+      {% assign button_count = button_count | plus: 1 %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+<button type="button" class="tag-button" data-filter="{{ button_tag | escape }}" aria-pressed="false">
+  {{ button_tag | escape }}
+  <span class="tag-count">{{ button_count }}</span>
+</button>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% include head.html %}
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  {% include header.html %}
+  <main id="content">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  {% if page.include_filter %}
+    <script src="{{ '/assets/js/filter.js' | relative_url }}"></script>
+  {% endif %}
+</body>
+</html>

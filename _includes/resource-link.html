@@ -1,0 +1,10 @@
+{% assign href = include.url | strip %}
+{% if href contains "://" %}
+  {% if href contains "https://" or href contains "http://" %}
+    <a href="{{ href | escape }}" target="_blank" rel="noopener noreferrer">{{ include.label | escape }}<span class="visually-hidden"> (opens in a new tab)</span></a>
+  {% else %}
+    <span>{{ include.label | escape }} needs an https link or a path that starts with /.</span>
+  {% endif %}
+{% else %}
+  <a href="{{ href | relative_url }}">{{ include.label | escape }}</a>
+{% endif %}
