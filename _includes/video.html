@@ -1,0 +1,47 @@
+{% assign video = page.video | default: "" | strip %}
+{% if video != "" %}
+  {% assign video_l = video | downcase %}
+  {% assign youtube_id = "" %}
+  {% if video_l contains "youtu.be/" %}
+    {% assign youtube_id = video | split: "youtu.be/" | last | split: "?" | first | split: "&" | first | split: "/" | first %}
+  {% elsif video_l contains "youtube" and video_l contains "/embed/" %}
+    {% assign youtube_id = video | split: "/embed/" | last | split: "?" | first | split: "&" | first | split: "/" | first %}
+  {% elsif video_l contains "youtube" and video_l contains "/shorts/" %}
+    {% assign youtube_id = video | split: "/shorts/" | last | split: "?" | first | split: "&" | first | split: "/" | first %}
+  {% elsif video_l contains "youtube" and video_l contains "v=" %}
+    {% assign youtube_id = video | split: "v=" | last | split: "&" | first | split: "?" | first | split: "/" | first %}
+  {% endif %}
+  {% assign youtube_id = youtube_id | strip | replace: '"', '' | replace: "'", '' | replace: "<", "" | replace: ">", "" | replace: " ", "" | replace: "&", "" %}
+  {% if youtube_id != "" %}
+    <div class="video-embed">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/{{ youtube_id }}"
+        title="Video: {{ page.title | escape }}"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>
+    </div>
+  {% elsif video_l contains ".mp4" or video_l contains ".webm" %}
+    {% if video contains "://" %}
+      {% assign video_src = video %}
+    {% else %}
+      {% assign video_src = video | relative_url %}
+    {% endif %}
+    {% if video_l contains ".webm" %}
+      {% assign video_type = "video/webm" %}
+    {% else %}
+      {% assign video_type = "video/mp4" %}
+    {% endif %}
+    <video class="video-player" controls playsinline preload="metadata" aria-label="Video: {{ page.title | escape }}">
+      <source src="{{ video_src | escape }}" type="{{ video_type }}">
+    </video>
+  {% elsif video contains "https://" or video contains "http://" %}
+    <p class="video-fallback"><a href="{{ video | escape }}" target="_blank" rel="noopener noreferrer">Watch the video<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+  {% endif %}
+{% elsif page.placeholder %}
+  <div class="video-slot">
+    <p class="eyebrow">Video</p>
+    <p>No video yet. Set <code>video:</code> in the front matter to a YouTube link or an mp4 path in this project’s folder.</p>
+  </div>
+{% endif %}

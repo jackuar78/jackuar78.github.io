@@ -1,0 +1,78 @@
+---
+layout: default
+---
+<article class="wrap project">
+  <header class="project-header">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="{{ '/' | relative_url }}#projects">Work</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{{ page.title | escape }}</li>
+      </ol>
+    </nav>
+    {% if page.placeholder %}
+      <p class="banner" role="note">In progress. The summary is filled in. Notes marked TODO are still open.</p>
+    {% endif %}
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.summary %}
+      <p class="lead">{{ page.summary | escape }}</p>
+    {% endif %}
+    <p class="meta-date">
+      {% if page.date_is_placeholder %}
+        Date TBD
+      {% elsif page.date %}
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
+      {% endif %}
+    </p>
+    {% if page.tags %}
+      <ul class="tag-list">
+        {% for tag in page.tags %}
+          <li><a href="{{ '/' | relative_url }}?tag={{ tag | uri_escape }}">{{ tag | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </header>
+
+  <figure class="project-cover">
+    <div class="frame">
+      {% if page.cover %}
+        <img
+          src="{{ page.cover | relative_url }}"
+          alt="{{ page.cover_alt | default: page.title | escape }}"
+          width="1200"
+          height="750">
+      {% else %}
+        <div class="cover-fallback">Add a cover image in the front matter.</div>
+      {% endif %}
+      <span class="ticks" aria-hidden="true"></span>
+    </div>
+    {% if page.cover_caption %}
+      <figcaption>{{ page.cover_caption | escape }}</figcaption>
+    {% endif %}
+  </figure>
+
+  {% include video.html %}
+
+  {% if page.stl or page.code or page.placeholder %}
+    <ul class="file-links">
+      {% if page.stl %}
+        <li>{% include resource-link.html url=page.stl label="STL files" %}</li>
+      {% elsif page.placeholder %}
+        <li><span>STL: add <code>stl:</code> in the front matter when you have a file to share.</span></li>
+      {% endif %}
+      {% if page.code %}
+        <li>{% include resource-link.html url=page.code label="Code" %}</li>
+      {% elsif page.placeholder %}
+        <li><span>Code: add <code>code:</code> in the front matter when the program is in a repo.</span></li>
+      {% endif %}
+    </ul>
+  {% endif %}
+
+  <div class="project-body prose">
+    {{ content }}
+  </div>
+
+  {% if page.placeholder %}
+    <p class="edit-hint">Draft source: <code>{{ page.path | escape }}</code>. Replace the TODOs and add photos, then set <code>placeholder: false</code>. Set a real <code>date</code> and delete <code>date_is_placeholder</code> when you know the day.</p>
+  {% endif %}
+</article>

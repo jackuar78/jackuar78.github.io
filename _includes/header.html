@@ -1,0 +1,13 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/images/favicon.svg' | relative_url }}" alt="" width="28" height="28">
+      <span>jackuar78</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="{{ '/' | relative_url }}#projects"{% if page.url == "/" %} aria-current="page"{% endif %}>Work</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
+      <a href="https://github.com/jackuar78" rel="me noopener noreferrer" target="_blank">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+    </nav>
+  </div>
+</header>

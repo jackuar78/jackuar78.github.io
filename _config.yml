@@ -1,0 +1,50 @@
+title: jackuar78
+tagline: I design, print, wire and code things that move
+description: Portfolio of Jack (jackuar78). 3D-printed props, servo mechanisms, Arduino, Raspberry Pi, and small machines.
+author: Jack
+url: https://jackuar78.github.io
+baseurl: ""
+lang: en
+timezone: Etc/UTC
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+# User site at the domain root. Do not set a baseurl, and do not add a
+# .nojekyll file. GitHub Pages runs Jekyll on the default branch.
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+
+project_tags:
+  - 3D printing
+  - Arduino
+  - Raspberry Pi
+  - Robotics
+  - CAD
+
+exclude:
+  - README.md
+  - CONTRIBUTING.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - templates
+  - node_modules

@@ -1,0 +1,46 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e1210">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{% if page.title %}
+  {% capture document_title %}{{ page.title }} · {{ site.title }}{% endcapture %}
+{% else %}
+  {% capture document_title %}{{ site.title }} · {{ site.tagline }}{% endcapture %}
+{% endif %}
+{% assign summary = page.summary | default: page.description | default: site.description %}
+<title>{{ document_title | strip | escape }}</title>
+<meta name="description" content="{{ summary | strip | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ document_title | strip | escape }}">
+<meta property="og:description" content="{{ summary | strip | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+{% if page.collection == "projects" %}
+  <meta property="og:type" content="article">
+{% else %}
+  <meta property="og:type" content="website">
+{% endif %}
+{% if page.collection == "projects" and page.date_is_placeholder != true and page.date %}
+  <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+{% endif %}
+<link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+{% if page.schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ site.url | jsonify }},
+  "name": "jackuar78",
+  "description": {{ site.description | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Jack",
+    "alternateName": "jackuar78",
+    "url": {{ site.url | jsonify }},
+    "sameAs": "https://github.com/jackuar78"
+  }
+}
+</script>
+{% endif %}
